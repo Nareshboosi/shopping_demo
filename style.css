@@ -1,0 +1,130 @@
+/* ---------- 1. General Layout and Typography ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  background-color: #f8f9fa; /* soft light gray */
+  color: #333;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+/* Typography hierarchy */
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+p {
+  font-size: 0.95rem;
+  margin: 4px 0;
+}
+
+b {
+  font-weight: 600;
+  color: #222;
+}
+
+/* ---------- 2. Category Filter Buttons ---------- */
+#btn_container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  padding: 10px;
+}
+
+#btn_container > button {
+  background-color: #255d9de8;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btn_container > button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- 3. Product Grid ---------- */
+#container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 10px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Individual product card */
+#container > div {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#container > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- 4. Image Styling ---------- */
+#container img {
+  max-width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* ---------- 5. Delete Button ---------- */
+#container button {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+#container button:hover {
+  background-color: #b02a37;
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- 6. Responsiveness ---------- */
+/* Mobile: single column */
+@media (max-width: 600px) {
+  #container {
+    grid-template-columns: 1fr;
+  }
+  #btn_container > button {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+/* Tablet: two or three columns */
+@media (min-width: 601px) and (max-width: 992px) {
+  #container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+/* Desktop: four columns (default handled by auto-fit) */
